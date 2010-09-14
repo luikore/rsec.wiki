@@ -145,4 +145,4 @@ h3. @lazy{ par }@
 Sometimes a parser is not defined but you do want to use it, so lazy it!
 Note: If @par@ is a local variable, should declare it first (@par = nil@)
 
-h3. For a complete list of helpers, see lib/rsec/helpers.rb
+h3. For a complete list of helpers, see <a href="http://github.com/luikore/rsec/blob/master/lib/rsec/helpers.rb">helpers.rb</a>
