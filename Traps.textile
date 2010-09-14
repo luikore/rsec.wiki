@@ -1,3 +1,15 @@
+h2. Be ware of on and map
+
+The following parser never parses:
+<pre><code>
+'abc'.r.map {|n|
+  def n.hello
+    'hi'
+  end
+}
+</code></pre>
+Because  @def ... end@  returns  @nil@ ! Use  @on@  instead of @map@  here
+
 h2. Precedence
 
 What will the following code produce?
