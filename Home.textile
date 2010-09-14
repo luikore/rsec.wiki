@@ -145,7 +145,7 @@ h3. @lazy{ par }@
 
 Sometimes a parser is not defined but you do want to use it, so lazy it!
 **Note**: If @par@ is a local variable, should declare it first (@par = nil@)
-**Note**: You should @include Rsec::Helpers@ before using on of the following helpers:
+**Note**: You should @include Rsec::Helpers@ before using any of the following helpers:
 
 **lazy, dynamic, value, bol, skip_n, space, spacee, int, float**
 
