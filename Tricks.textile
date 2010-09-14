@@ -14,7 +14,7 @@ To get the element wrapped in sequence array, just use @map &:first@
 p.parse "(xyz)" #=> ["xyz"]
 p.map(&:first).parse "(xyz)" #=> "xyz"</code></pre>
 
-h2. Pattern match
+h2. Pattern matching
 
 Sequence parser's result in arrays, so you can use pattern matching to deal with them.
 <pre><code>svo = /\w+/.join ' '
@@ -32,7 +32,7 @@ h3. @parser.cache@
 
 Then whenever it is called at the position, it will cache parsing result on that point. Would be useful sometimes (when the parser is heavy).
 
-h2. Define a method for the node
+h2. Defining a method for the node
 
 Example:
 <pre><code>binary_parser = (/[01]/.r ** 1).on do |node|
