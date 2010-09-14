@@ -32,28 +32,21 @@ h2. Combinators in detail
 Let's assume that both @par@ and @ser@ are parsers, the following are production rules to generate new parsers:
 
 <hr>
-h3. @par > ser@ 
+h3. @[par, ser].r@ 
 
-sequence parser, it parses __par__, and then __ser__. The result is right associative.
-
-
-Q: What do you mean by __right associative result__ ?
-A: For example, if  @a > b > c > d@ parses, the result would be in the form of @[x, [y, [z, w]]]@
+sequence parser, it parses __par__, and then __ser__. The result is an array @[par, ser]@
 
 <hr>
-h3. @par < ser@  
+h3. @par >> ser@
 
-Sequence parser, the result is left associative, that is, if @a < b < c < d@ parses, the result node would be in the form of @[x, y, z, w]@.
-
-<hr>
-h3. @par >> ser@  
-
-For jumping over optional spaces, equivalent to @par > /\s*/.r.skip > ser@
+parses  @par@  and then  @ser@, returns the output of  @ser@
 
 <hr>
-h3. @par << ser@  
+h3. @par << ser@
 
-Equivalent to @par < /\s*/.r.skip < ser@
+parses  @par@  and then  @ser@, returns the output of  @par@
+
+
 
 <hr>
 h3. @par | ser@  
@@ -68,12 +61,12 @@ Maybe parser, appears 0 or 1 times.
 <hr>
 h3. @par * n@   
 
-Repeat n times. Left associative when n >= 0. Right associative when n < 0.
+Repeat n times.
 
 <hr>
 h3. @par * (n..m)@  
 
-Repeat from @n.abs@ to m times. Left associative when n >= 0. Right associative when n < 0.
+Repeat from @n.abs@ to m times. 
 If m < 0, par matches at least n times. (from n to infinite).
 
 <hr>
@@ -119,27 +112,9 @@ h3. @par ^ ser@
 Negative lookahead.
 
 <hr>
-h3. @par.ljoin ser@  
+h3. @par.join ser, space=''@  
 
-Makes binary operator parsing easier. For example, @'1'.r.ljoin ','@ parses "1,1,1,1". @ljoin@ produces at least one @par@.
-
-<hr>
-h3. @par.join ser@  
-
-Equivalent to @ljoin@.
-<pre><code>p =         '1'.r.join '+'  
-s = ['1','1','1'].join '+'  
-p.parse s #=> ["1", "+", "1", "+", "1"]  
-</code></pre>
-
-<hr>
-h3. @par.rjoin ser@  
-
-Similar to @par.ljoin ser@, result is right associative.
-<pre><code>p =        '1'.r.rjoin '+'  
-s = ['1','1','1'].join '+'  
-p.parse s #=> ["1", ["+", ["1", ["+", "1"]]]]  
-</code></pre>
+Makes binary operator parsing easier. For example, @'1'.r.ljoin ','@ parses "1,1,1,1". @join@ produces at least one @par@.
 
 <hr>
 h3. @par.cached@  
@@ -155,5 +130,7 @@ Sometimes a parser is not defined but you do want to use it, so lazy it!
 
 @lazy, dynamic, value, bol, skip_n@
 
+
+NOTE: rsec tries it's best to recognize strings and regexps as parsers. For example, you don't have to write  @['abc'.r, 'e'.r, 'f'.r].r@, just use @%w[abc e f].r@.
 
 h3. For a complete list of helpers / combinators, see <a href="http://github.com/luikore/rsec/blob/master/lib/rsec/helpers.rb">helpers.rb</a>
