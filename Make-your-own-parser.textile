@@ -9,4 +9,6 @@ end
 
 p = RandomParser.new
 p.parse '5' #=> a random number</code></pre>
-Note: @ctx@ is a @ParseContext@ instance, which is derived from @StringScanner@, so any methods of @StringScanner@ is available for @ctx@.
+Note: @ctx@ is a @Rsec::ParseContext@ instance, which is derived from @StringScanner@.
+
+Any methods of @StringScanner@ is available for @ctx@.
