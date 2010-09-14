@@ -10,3 +10,7 @@ parse_result = binary_parser.parse '010111110011101'
 puts parse_result
 puts parse_result.sum
 </code></pre>
+
+h2. Polluting String and Regexp classes
+
+Sometimes you may find @String#r@ and @Regexp#r@ methods conflict with other libraries. Just @require 'rsec_rsec'@ instead of @require 'rsec'@. It defines @String#rsec@ and @Regexp#rsec@ instead of @#rs@.
