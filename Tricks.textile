@@ -28,16 +28,17 @@ svo.map do |(s, v, o)|  # note the braket around splats the elements into s, v, 
 end
 svo.parse 'I eat chicken' #=> {:s => 'I', :v => 'eat', :o => 'chicken'}</code></pre>
 
-h2. Caching
+h2. Caching, or say, memoizing
 
-rsec doesn't cache results like a packrat parser or tabula parser -- because sometimes it doesn't generate any syntax tree at all.
-But you can still make a parser cachable:
+rsec doesn't cache parsing results usually, But you can still make a parser cachable:
 
 h3. @parser.cached@
 
-Then whenever it is called at the position, it will cache parsing result on that point. (It is useful for heavy parsers)
+Then whenever it is called at the position, it will cache parsing result on that point. (Very useful for heavy parsers)
 
 If apply cached to recursive Or parsers, then it becames a packrat parser!
+
+To understand caching better, see also [http://scg.unibe.ch/download/cc/11PEGs.pdf](http://scg.unibe.ch/download/cc/11PEGs.pdf)
 
 h2. Defining a method for the node
 
