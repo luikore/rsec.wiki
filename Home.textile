@@ -59,6 +59,27 @@ h3. @par | ser@
 try @ser@ if @par@ fails
 
 <hr>
+h3. @par._?@   
+
+Maybe parser, appears 0 or 1 times.
+
+<hr>
+h3. @par * n@   
+
+Repeat n times. Left associative when n > 0, right otherwise.
+
+<hr>
+h3. @par * (n..m)@  
+
+Repeat from @n.abs@ to m times. Left associative when n > 0, right otherwise.
+If m < 0, par matches at least n times. (from n to infinite).
+
+<hr>
+h3. @par ** n@  
+
+Repeat at least n times, equivalent to @par * (n..-1)@.
+
+<hr>
 h3. @par.map{|node| ... }@  
 
 Map result to another value with block. Primary nodes could be either string or array of nodes.
@@ -117,32 +138,6 @@ Similar to @par.ljoin ser@, result is right associative.
 s = ['1','1','1'].join '+'  
 p.parse s #=> ["1", ["+", ["1", ["+", "1"]]]]  
 </code></pre>
-
-<hr>
-h3. @par.ljoin_ ser@
-
-Similar to @ljoin@, but still parses if no @par@ appears.
-
-<hr>
-h3. @par.rjoin_ ser@
-
-Similar to @rjoin@, but still parses if no @par@ appears.
-
-<hr>
-h3. @par * n@   
-
-Repeat n times. Left associative when n > 0, right otherwise.
-
-<hr>
-h3. @par * (n..m)@  
-
-Repeat from @n.abs@ to m times. Left associative when n > 0, right otherwise.
-If m < 0, par matches at least n times. (from n to infinite).
-
-<hr>
-h3. @par ** n@  
-
-Equivalent to @par * (n..-1)@.
 
 <hr>
 h3. @lazy{ par }@  
