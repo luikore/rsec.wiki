@@ -16,7 +16,8 @@ while @parse!@ would throw an Rsec::ParseError.
 
 
 A helloworld of helloworld:
-<pre><code>require 'rsec'  
+<pre><code>require 'rsec'
+include Rsec::Helpers #yet none of the helpers used here -_-
 parser = 'a'.r  
 res = parser.parse 'a'  
 puts res #=> "a"
@@ -143,6 +144,9 @@ Equivalent to @par * (n..-1)@.
 h3. @lazy{ par }@  
 
 Sometimes a parser is not defined but you do want to use it, so lazy it!
-Note: If @par@ is a local variable, should declare it first (@par = nil@)
+**Note**: If @par@ is a local variable, should declare it first (@par = nil@)
+**Note**: You should @include Rsec::Helpers@ before using on of the following helpers:
 
-h3. For a complete list of helpers, see <a href="http://github.com/luikore/rsec/blob/master/lib/rsec/helpers.rb">helpers.rb</a>
+**lazy, dynamic, value, bol, skip_n, space, spacee, int, float**
+
+h3. For a complete list of helpers / combinators, see <a href="http://github.com/luikore/rsec/blob/master/lib/rsec/helpers.rb">helpers.rb</a>
