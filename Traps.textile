@@ -1,4 +1,4 @@
-h3. Precedence
+h2. Precedence
 
 What will the following code produce?
 <pre><code>p = 'a'.r < 'b' << 'c'
@@ -10,7 +10,7 @@ The reason is '<<' has a higher precedent than '<' in ruby.
 
 To fix it, you can use either @('a'.r < 'b') << 'c'@ or @'a'.r < 'b'.r << 'c'@.
 
-h3. Left associative nodes flattened and joined into one array
+h2. Left associative nodes flattened and joined into one array
 
 The parser @a < (b < c) < d@ still produces node in the form of @[x, y, z, w]@
 
