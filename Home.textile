@@ -1,11 +1,15 @@
 @String#r@ and @Regexp#r@ produce atomic parsers.
 
+
 With atomic parsers, you can all methods and operators to generate new parsers.
+
 
 After constructing the parser from bottom to top, then call its @parse@ method, that's all !
 
+
 __Note__: @parse@ prints syntax errors, but doesn't generate exception,
 while @parse!@ would throw an Rsec::ParseError.
+
 
 A helloworld of helloworld:
 <pre><code>
@@ -16,28 +20,39 @@ A helloworld of helloworld:
 </code></pre>
 Let's assume that both @par@ and @ser@ are parsers, the following are production rules to generate new parsers:
 
+
 @par > ser@   sequence parser, it parses __par__, and then __ser__. The result is right associative.
 -- What do you mean by __right associative result__ ?
 
+
 -- For example, if  @a > b > c > d@ parses, the result would be in the form of @[x, [y, [z, w]]]@
+
 
 @par < ser@  sequence parser, The result is left associative.
 If @a < b < c < d@ parses, the result node would be in the form of @[x, y, z, w]@
 
+
 The left associative nodes will be flatten, DO NOT think of creating layers with brackets !
 If @a < (b < c) < d@ parses, the result node is still like @[x, y, z, w]@
 
+
 To create a nested layer, you can use @wrap@. For example,  @a < (b < c).wrap < d@ generates @[x, [y, z], w]@.
+
 
 @par >> ser*  For jumping over optional spaces, equivalent to @par > /\s*/.r.skip > ser@
 
+
 @par << ser@  Equivalent to @par < /\s*/.r.skip < ser@
+
 
 @par | ser@  try @ser@ if @par@ fails
 
+
 @par.map{|node| ... }@  Map result to another value with block. Primary nodes could be either string or array of nodes.
 
+
 @par.on{|node| ... }@ Similar to map, but doen't change parse result.
+
 
 trick: You can add methods to inside @on@. For example:
 <pre><code>
@@ -49,13 +64,18 @@ trick: You can add methods to inside @on@. For example:
 </code></pre>
 @par.fail 'oh no!'@ Sets fail info (returns a new parser). Can customize detailed syntax errors with it.
 
+
 @par.skip@  Skip when succeed. Doesn't produce anything in result. Equivalent to @par.map{:_skip_}@, yet optimized a little.
+
 
 @par & ser@  Lookahead.
 
+
 @par ^ ser@  Negative lookahead.
 
+
 @par.ljoin ser@  Makes binary operator parsing easier. For example, @'1'.r.ljoin ','@ parses @'1,1,1,1'@. Result is left associative (It has nothing to do with SQL !)
+
 
 @par.join ser@  Equivalent to @ljoin@.
 <pre><code>
@@ -71,12 +91,17 @@ trick: You can add methods to inside @on@. For example:
 </code></pre>
 @par * n@   Repeat n times. Left associative when n > 0, right otherwise.
 
+
 @par * (n..m)@  Repeat from @n.abs@ to m times. Left associative when n > 0, right otherwise.
+
 
 If m < 0, par matches at least n times. (from n to infinite).
 
+
 @par ** n@  Equivalent to @par * (n..-1)@.
 
+
 @lazy{ par }@  Sometimes a parser is not defined but you do want to use it, so lazy it!
+
 
 Note: If @par@ is a local variable, should declare it first (@par = nil@)
