@@ -16,39 +16,13 @@ while @parse!@ would throw an Rsec::ParseError.
 
 
 A helloworld of helloworld:
-<pre><code>    require 'rsec'  
-    parser = 'a'.r  
-    res = parser.parse 'a'  
-    puts res #=> "a"
+<pre><code>require 'rsec'  
+parser = 'a'.r  
+res = parser.parse 'a'  
+puts res #=> "a"
 </code></pre>
 
-The true helloworld:
-<code># coding:utf-8
-# Integer Arithmetic
-require "rubygems"
-require "rsec"
-
-def parser
-  calculate = proc do |(p, *ps)|
-    ps.each_slice(2).inject(p) do |left, (op, right)|
-      left.send op.strip, right
-    end
-  end
-
-  int    = /[\+\-]?\d+/.r.map &:to_i
-  bra    = '('.r.skip
-  ket    = ')'.r.skip
-  paren  = (bra << lazy{@expr} << ket).map &:first
-  factor = paren | int
-  term   = factor.join(/\s*[\*\/]\s*/).map &calculate
-  @expr  = term.join(/\s*[\+\-]\s*/).map &calculate
-end
-
-str = '1+2-3*4*5/((2*3)+6)-7'
-print str, ' = '
-puts parser.parse str #=> -9
-puts "ruby gets #{eval str}, too!" #=> check if the anser is right
-</code>
+The true helloworld: <a href="http://github.com/luikore/rsec/blob/master/example/arithmetic.rb">arithmetic.rb</a>
 
 h2. Combinators details
 
