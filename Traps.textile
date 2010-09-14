@@ -1,3 +1,5 @@
+h3. Precedence
+
 What will the following code produce?
 <pre><code>p = 'a'.r < 'b' << 'c'
 p.parse 'abc'</code></pre>
@@ -7,3 +9,9 @@ It's not ['a', 'b', 'c'], but ['a', 'bc'] !
 The reason is '<<' has a higher precedent than '<' in ruby. 
 
 To fix it, you can use either @('a'.r < 'b') << 'c'@ or @'a'.r < 'b'.r << 'c'@.
+
+h3. Left associative nodes flattened and joined into one array
+
+The parser @a < (b < c) < d@ still produces node in the form of @[x, y, z, w]@
+
+If you want the result nested (result in the form of @[x, y, z, w]@), use @a < (b < c).wrap < d@
