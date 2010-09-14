@@ -8,10 +8,10 @@ It's not ['a', 'b', 'c'], but ['a', 'bc'] !
 
 The reason is '<<' has a higher precedent than '<' in ruby. 
 
-To fix it, you can use either @('a'.r < 'b') << 'c'@ or @'a'.r < 'b'.r << 'c'@.
+To fix it, you can use either  @('a'.r < 'b') << 'c'@  or  @'a'.r < 'b'.r << 'c'@.
 
-h2. Left associative nodes flattened and joined into one array
+h2. The meanings of some operators are very different from rparsec
 
-The parser @a < (b < c) < d@ still produces node in the form of @[x, y, z, w]@
+For example, In rparsec, @>>@ means to produce the parser on the right-hand-side and ignore result from left hand side.
 
-If you want the result nested (result in the form of @[x, y, z, w]@), use @a < (b < c).wrap < d@
+I made a whole new set of combinators just to keep things natural and ruby-ish. If you have any ideas or suggestions, please file an issue on github or let me know via any way.
