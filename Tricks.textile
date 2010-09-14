@@ -13,4 +13,8 @@ puts parse_result.sum
 
 h2. Polluting String and Regexp classes
 
-Sometimes you may find @String#r@ and @Regexp#r@ methods conflict with other libraries. Just @require 'rsec_rsec'@ instead of @require 'rsec'@. It defines @String#rsec@ and @Regexp#rsec@ instead of @#rs@.
+Sometimes you may find @String#r@ and @Regexp#r@ methods conflict with other libraries. 
+
+To solve it, just @require 'rsec_rsec'@ instead of @require 'rsec'@. 
+
+'rsec_rsec' defines @String#rsec@ and @Regexp#rsec@ instead of @#rs@.
