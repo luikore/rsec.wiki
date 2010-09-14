@@ -17,4 +17,4 @@ Sometimes you may find @String#r@ and @Regexp#r@ methods conflict with other lib
 
 To solve it, just @require 'rsec_rsec'@ instead of @require 'rsec'@. 
 
-'rsec_rsec' defines @String#rsec@ and @Regexp#rsec@ instead of @#rs@.
+'rsec_rsec' defines @#rsec@ instead of @#r@, it may help.
