@@ -1,4 +1,4 @@
-h2. Be ware of on and map
+h2. Beware of on and map
 
 The following parser never parses:
 <pre><code>
