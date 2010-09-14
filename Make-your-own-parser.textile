@@ -13,6 +13,6 @@ Note: @ctx@ is a @Rsec::ParseContext@ instance, which is derived from @StringSca
 
 Any methods of @StringScanner@ is available for @ctx@.
 
-**Wait! Is it simple enough? Why not just**
+**Wait! Why not just use a simple combinator? Feel the power of combinators!**
 
 @p = /./.r.map { rand }@
