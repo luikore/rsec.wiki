@@ -1,4 +1,4 @@
-h3. Define a method for the node
+h2. Define a method for the node
 
 Example:
 <pre><code>binary_parser = (/[01]/.r ** 1).on do |node|
