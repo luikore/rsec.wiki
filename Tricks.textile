@@ -35,7 +35,9 @@ But you can still make a parser cachable:
 
 h3. @parser.cached@
 
-Then whenever it is called at the position, it will cache parsing result on that point. Would be useful sometimes (when the parser is heavy).
+Then whenever it is called at the position, it will cache parsing result on that point. (It is useful for heavy parsers)
+
+If apply cached to recursive Or parsers, then it becames a packrat parser!
 
 h2. Defining a method for the node
 
