@@ -11,7 +11,7 @@ h2. Usage
 With atomic parsers, you can generate new parsers with combinators, Then call the @parse@ method, that's all !
 
 
-__Note__: @parse@ prints syntax errors, but doesn't generate exception,
+__Note__: @parse@ doesn't generate exception, only returns nil when failed.
 while @parse!@ would throw an Rsec::ParseError.
 
 
