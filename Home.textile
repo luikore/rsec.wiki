@@ -1,7 +1,6 @@
 h2. Install
 
-<pre><code>
-gem install rsec -s http://gemcutter.org
+<pre><code>gem install rsec -s http://gemcutter.org
 </code></pre>
 
 h2. Usage
@@ -17,16 +16,14 @@ while @parse!@ would throw an Rsec::ParseError.
 
 
 A helloworld of helloworld:
-<pre><code>
-    require 'rsec'  
+<pre><code>    require 'rsec'  
     parser = 'a'.r  
     res = parser.parse 'a'  
     puts res #=> "a"
 </code></pre>
 
 The true helloworld:
-<pre><code>
-# coding:utf-8
+==<pre><code># coding:utf-8
 # Integer Arithmetic
 require "rubygems"
 require "rsec"
@@ -51,7 +48,7 @@ str = '1+2-3*4*5/((2*3)+6)-7'
 print str, ' = '
 puts parser.parse str #=> -9
 puts "ruby gets #{eval str}, too!" #=> check if the anser is right
-</code></pre>
+</code></pre>==
 
 h2. Combinators details
 
