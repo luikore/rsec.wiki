@@ -1,27 +1,27 @@
 h2. Functional
 
 Don't bother to make a "Functor" class, ruby 1.9 has better things.
-<code><pre>plus = :+.to_proc
+<pre><code>plus = :+.to_proc
 plus.(1, 1) #=> 2
 plus.call 1, 1 #=> 2
-plus[1,1] #=> shit, still 2</pre></code>
+plus[1,1] #=> shit, still 2</code></pre>
 
 Any ruby method with a proc param accepts "Functor"s as a param
-<code><pre>[1,2,3,4,5].inject &:+ #=> think about "fold (+)" in haskell</pre></code>
+<pre><code>[1,2,3,4,5].inject &:+ #=> think about "fold (+)" in haskell</code></pre>
 
 To get the element wrapped in sequence array, just use @map &:first@
-<code><pre>p = '('.r.skip < /\w+/ < ')'.r.skip
+<pre><code>p = '('.r.skip < /\w+/ < ')'.r.skip
 p.parse "(xyz)" #=> ["xyz"]
-p.map(&:first).parse "(xyz)" #=> "xyz"</pre></code>
+p.map(&:first).parse "(xyz)" #=> "xyz"</code></pre>
 
 h2. Pattern match
 
 Sequence parser's result in arrays, so you can use pattern matching to deal with them.
-<code><pre>svo = /\w+/.join ' '
+<pre><code>svo = /\w+/.join ' '
 svo.map do |(s, v, o)|  # note the braket around splats the elements into s, v, o
   {s: s, v: v, o: o}
 end
-svo.parse 'I eat chicken' #=> {:s => 'I', :v => 'eat', :o => 'chicken'}</pre></code>
+svo.parse 'I eat chicken' #=> {:s => 'I', :v => 'eat', :o => 'chicken'}</code></pre>
 
 h2. Caching
 
