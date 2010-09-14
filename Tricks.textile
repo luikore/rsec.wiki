@@ -42,6 +42,20 @@ To understand caching better, see also
 
 http://scg.unibe.ch/download/cc/11PEGs.pdf
 
+h2. Avoiding caching
+
+For example, the following rule is slow
+
+@multitive = (additive < '*' < lazy{multitive}) | additive@
+
+It is better when cached (packrat parsing)
+
+@multitive = ((additive < '*' < lazy{multitive}) | additive).cached@
+
+It is even more better when turned into non-recursive rule:
+
+@multitive = additive.join '*'@
+
 h2. Defining a method for the node
 
 Example:
