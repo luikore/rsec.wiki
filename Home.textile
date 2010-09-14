@@ -66,12 +66,12 @@ Maybe parser, appears 0 or 1 times.
 <hr>
 h3. @par * n@   
 
-Repeat n times. Left associative when n > 0, right otherwise.
+Repeat n times. Left associative when n >= 0. Right associative when n < 0.
 
 <hr>
 h3. @par * (n..m)@  
 
-Repeat from @n.abs@ to m times. Left associative when n > 0, right otherwise.
+Repeat from @n.abs@ to m times. Left associative when n >= 0. Right associative when n < 0.
 If m < 0, par matches at least n times. (from n to infinite).
 
 <hr>
@@ -140,12 +140,18 @@ p.parse s #=> ["1", ["+", ["1", ["+", "1"]]]]
 </code></pre>
 
 <hr>
+h3. @par.cached@  
+
+Returns a cached parser. See also Tricks.
+
+<hr>
 h3. @lazy{ par }@  
 
 Sometimes a parser is not defined but you do want to use it, so lazy it!
 **Note**: If @par@ is a local variable, should declare it first (@par = nil@)
 **Note**: You should @include Rsec::Helpers@ before using any of the following helpers:
 
-**lazy, dynamic, value, bol, skip_n, space, spacee, int, float**
+@lazy, dynamic, value, bol, skip_n, space, spacee, nb_space, nb_spacee@
+
 
 h3. For a complete list of helpers / combinators, see <a href="http://github.com/luikore/rsec/blob/master/lib/rsec/helpers.rb">helpers.rb</a>
