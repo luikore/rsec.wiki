@@ -80,3 +80,23 @@ Sometimes you may find  @String#r@  and  @Regexp#r@  and  @Array#r@  methods con
 To solve it, just  @require 'rsec_rsec'@  instead of  @require 'rsec'@. 
 
 'rsec_rsec' defines  @#rsec@  instead of  @#r@,  it may help.
+
+h2. Operator Table
+
+call-seq:
+<pre><code>/\w+/.r.join_infix_operators \
+  space: ' ',
+  left: {'+' => 30, '*'.r => 40},
+  right: {'=' => 20}</code></pre>
+
+options:
+<pre>
+  #     space: sets space_before and space_after at the same time
+  #     space_before: skip the space before operator
+  #     space_after: skip the space after operator
+  #     left: left associative operator table, in the form of "{operator => precedence}". Note the operator can be ANY parser.
+  #     right: right associative operator table
+  #     calculate: if set to true, will apply operator output with operants. If false, output a RPN (reverse-polish-notation) array.
+</pre>
+
+NOTE: if 2 operators start with the same char, should put the longer one before shorter one. for example "**" => 100 before "*" => 10 to avoid ambigous.
