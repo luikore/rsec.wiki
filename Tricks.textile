@@ -1,3 +1,11 @@
+h2. Caching
+
+rsec doesn't cache results like a packrat parser or tabula parser -- because sometimes it doesn't generate any syntax tree at all.
+But you can still make a parser cachable:
+h3. @parser#cache@
+
+Then whenever it is called at the position, it will cache parsing result on that point. Would be useful sometimes (when the parser is heavy).
+
 h2. Define a method for the node
 
 Example:
