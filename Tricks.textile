@@ -10,7 +10,7 @@ Any ruby method with a proc param accepts "Functor"s as a param
 <pre><code>[1,2,3,4,5].inject &:+ #=> think about "fold (+)" in haskell</code></pre>
 
 To get the element wrapped in sequence array, just use @map &:first@
-<pre><code>p = '('.r.skip < /\w+/ < ')'.r.skip
+<pre><code>p = ['('.r.skip, /\w+/, ')'.r.skip].r
 p.parse "(xyz)" #=> ["xyz"]
 p.map(&:first).parse "(xyz)" #=> "xyz"</code></pre>
 
@@ -44,17 +44,21 @@ http://scg.unibe.ch/download/cc/11PEGs.pdf
 
 h2. Avoiding caching
 
-For example, the following rule is slow
+For example, the following rule is slow (slow as treetop!)
 
-@multitive = (additive < '*' < lazy{multitive}) | additive@
+@multitive = [additive, '*', lazy{multitive}].r | additive@
 
-It is better when cached (packrat parsing)
+It is better when cached (packrat parsing, I find it much faster than treetop generated code)
 
-@multitive = ((additive < '*' < lazy{multitive}) | additive).cached@
+@multitive = ([additive < '*' < lazy{multitive}].r | additive).cached@
 
 It is even more better when turned into non-recursive rule:
 
 @multitive = additive.join '*'@
+
+It will be even faster with operator-table implemented with Shunting-Yard algorithm:
+
+@term.join_infix_operators  left: {'+'=>10, '*'=>20}@
 
 h2. Defining a method for the node
 
@@ -71,8 +75,8 @@ puts parse_result.sum
 
 h2. Polluting String and Regexp classes
 
-Sometimes you may find @String#r@ and @Regexp#r@ methods conflict with other libraries. 
+Sometimes you may find  @String#r@  and  @Regexp#r@  and  @Array#r@  methods conflict with other libraries. 
 
-To solve it, just @require 'rsec_rsec'@ instead of @require 'rsec'@. 
+To solve it, just  @require 'rsec_rsec'@  instead of  @require 'rsec'@. 
 
-'rsec_rsec' defines @#rsec@ instead of @#r@, it may help.
+'rsec_rsec' defines  @#rsec@  instead of  @#r@,  it may help.
