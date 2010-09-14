@@ -23,7 +23,7 @@ A helloworld of helloworld:
 </code></pre>
 
 The true helloworld:
-==<pre><code># coding:utf-8
+<code># coding:utf-8
 # Integer Arithmetic
 require "rubygems"
 require "rsec"
@@ -48,7 +48,7 @@ str = '1+2-3*4*5/((2*3)+6)-7'
 print str, ' = '
 puts parser.parse str #=> -9
 puts "ruby gets #{eval str}, too!" #=> check if the anser is right
-</code></pre>==
+</code>
 
 h2. Combinators details
 
