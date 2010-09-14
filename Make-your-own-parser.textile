@@ -1,6 +1,5 @@
 Example( this parser accepts any character and returns a random number ):
-<pre><code>
-class RandomParser
+<pre><code>class RandomParser
   include Rsec
   def _parse ctx
     ctx.pos += 1
@@ -9,5 +8,5 @@ class RandomParser
 end
 
 p = RandomParser.new
-p.parse '5' #=> a random number
-</code></pre>
+p.parse '5' #=> a random number</code></pre>
+Note: @ctx@ is a @ParseContext@ instance, which is derived from @StringScanner@, so any methods of @StringScanner@ is available for @ctx@.
