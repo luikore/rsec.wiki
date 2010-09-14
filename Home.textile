@@ -25,7 +25,7 @@ puts res #=> "a"
 
 The true helloworld: <a href="http://github.com/luikore/rsec/blob/master/example/arithmetic.rb">arithmetic.rb</a>
 
-h2. Combinators details
+h2. Combinators in detail
 
 Let's assume that both @par@ and @ser@ are parsers, the following are production rules to generate new parsers:
 
@@ -41,13 +41,7 @@ A: For example, if  @a > b > c > d@ parses, the result would be in the form of @
 <hr>
 h3. @par < ser@  
 
-sequence parser, The result is left associative.
-
-
-If @a < b < c < d@ parses, the result node would be in the form of @[x, y, z, w]@. The left associative nodes will be flatten, DO NOT think of creating layers with brackets !
-
-
-If @a < (b < c) < d@ parses, the result node is still like @[x, y, z, w]@. To create a nested layer, you can use @wrap@. For example,  @a < (b < c).wrap < d@ generates @[x, [y, z], w]@.
+Sequence parser, the result is left associative, that is, if @a < b < c < d@ parses, the result node would be in the form of @[x, y, z, w]@.
 
 <hr>
 h3. @par >> ser@  
@@ -104,7 +98,7 @@ Negative lookahead.
 <hr>
 h3. @par.ljoin ser@  
 
-Makes binary operator parsing easier. For example, @'1'.r.ljoin ','@ parses "1,1,1,1". Result is left associative (it has nothing to do with SQL !).
+Makes binary operator parsing easier. For example, @'1'.r.ljoin ','@ parses "1,1,1,1". @ljoin@ produces at least one @par@.
 
 <hr>
 h3. @par.join ser@  
@@ -123,6 +117,16 @@ Similar to @par.ljoin ser@, result is right associative.
 s = ['1','1','1'].join '+'  
 p.parse s #=> ["1", ["+", ["1", ["+", "1"]]]]  
 </code></pre>
+
+<hr>
+h3. @par.ljoin_ ser@
+
+Similar to @ljoin@, but still parses if no @par@ appears.
+
+<hr>
+h3. @par.rjoin_ ser@
+
+Similar to @rjoin@, but still parses if no @par@ appears.
 
 <hr>
 h3. @par * n@   
