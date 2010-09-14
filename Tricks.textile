@@ -38,7 +38,9 @@ Then whenever it is called at the position, it will cache parsing result on that
 
 If apply cached to recursive Or parsers, then it becames a packrat parser!
 
-To understand caching better, see also [http://scg.unibe.ch/download/cc/11PEGs.pdf](http://scg.unibe.ch/download/cc/11PEGs.pdf)
+To understand caching better, see also
+
+http://scg.unibe.ch/download/cc/11PEGs.pdf
 
 h2. Defining a method for the node
 
