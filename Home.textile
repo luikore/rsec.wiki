@@ -63,12 +63,11 @@ To create a nested layer, you can use @wrap@. For example,  @a < (b < c).wrap < 
 
 
 trick: You can add methods to inside @on@. For example:
-<pre><code>
-    par.on{|node|  
-      def node.sum  
-        inject(&:+)  
-      end  
-    end  
+<pre><code>par.on{|node|  
+  def node.sum  
+    inject(&:+)  
+  end  
+end  
 </code></pre>
 
 <hr>
@@ -88,18 +87,16 @@ trick: You can add methods to inside @on@. For example:
 
 <hr>
 @par.join ser@  Equivalent to @ljoin@.
-<pre><code>
-    p =         '1'.r.join '+'  
-    s = ['1','1','1'].join '+'  
-    p.parse s #=> ["1", "+", "1", "+", "1"]  
+<pre><code>p =         '1'.r.join '+'  
+s = ['1','1','1'].join '+'  
+p.parse s #=> ["1", "+", "1", "+", "1"]  
 </code></pre>
 
 <hr>
 @par.rjoin ser@  Similar to @par.ljoin ser@, result is right associative.
-<pre><code>
-    p =        '1'.r.rjoin '+'  
-    s = ['1','1','1'].join '+'  
-    p.parse s #=> ["1", ["+", ["1", ["+", "1"]]]]  
+<pre><code>p =        '1'.r.rjoin '+'  
+s = ['1','1','1'].join '+'  
+p.parse s #=> ["1", ["+", ["1", ["+", "1"]]]]  
 </code></pre>
 
 <hr>
