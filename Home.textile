@@ -29,39 +29,49 @@ h2. Combinators details
 Let's assume that both @par@ and @ser@ are parsers, the following are production rules to generate new parsers:
 
 <hr>
-@par > ser@   sequence parser, it parses __par__, and then __ser__. The result is right associative.
--- What do you mean by __right associative result__ ?
+h3. @par > ser@ 
+
+sequence parser, it parses __par__, and then __ser__. The result is right associative.
 
 
--- For example, if  @a > b > c > d@ parses, the result would be in the form of @[x, [y, [z, w]]]@
-
-<hr>
-@par < ser@  sequence parser, The result is left associative.
-If @a < b < c < d@ parses, the result node would be in the form of @[x, y, z, w]@
-
-
-The left associative nodes will be flatten, DO NOT think of creating layers with brackets !
-If @a < (b < c) < d@ parses, the result node is still like @[x, y, z, w]@
-
-
-To create a nested layer, you can use @wrap@. For example,  @a < (b < c).wrap < d@ generates @[x, [y, z], w]@.
+Q: What do you mean by __right associative result__ ?
+A: For example, if  @a > b > c > d@ parses, the result would be in the form of @[x, [y, [z, w]]]@
 
 <hr>
-@par >> ser@  For jumping over optional spaces, equivalent to @par > /\s*/.r.skip > ser@
+h3. @par < ser@  
+
+sequence parser, The result is left associative.
+
+
+If @a < b < c < d@ parses, the result node would be in the form of @[x, y, z, w]@. The left associative nodes will be flatten, DO NOT think of creating layers with brackets !
+
+
+If @a < (b < c) < d@ parses, the result node is still like @[x, y, z, w]@. To create a nested layer, you can use @wrap@. For example,  @a < (b < c).wrap < d@ generates @[x, [y, z], w]@.
 
 <hr>
-@par << ser@  Equivalent to @par < /\s*/.r.skip < ser@
+h3. @par >> ser@  
+
+For jumping over optional spaces, equivalent to @par > /\s*/.r.skip > ser@
 
 <hr>
-@par | ser@  try @ser@ if @par@ fails
+h3. @par << ser@  
+
+Equivalent to @par < /\s*/.r.skip < ser@
 
 <hr>
-@par.map{|node| ... }@  Map result to another value with block. Primary nodes could be either string or array of nodes.
+h3. @par | ser@  
+
+try @ser@ if @par@ fails
 
 <hr>
-@par.on{|node| ... }@ Similar to map, but doen't change parse result.
+h3. @par.map{|node| ... }@  
 
+Map result to another value with block. Primary nodes could be either string or array of nodes.
 
+<hr>
+h3. @par.on{|node| ... }@ 
+
+Similar to map, but doen't change parse result.
 trick: You can add methods to inside @on@. For example:
 <pre><code>par.on{|node|  
   def node.sum  
@@ -71,48 +81,68 @@ end
 </code></pre>
 
 <hr>
-@par.fail 'oh no!'@ Sets fail info (returns a new parser). Can customize detailed syntax errors with it.
+h3. @par.fail 'oh no!'@ 
+
+Sets fail info (returns a new parser). Can customize detailed syntax errors with it.
 
 <hr>
-@par.skip@  Skip when succeed. Doesn't produce anything in result. Equivalent to @par.map{:_skip_}@, yet optimized a little.
+h3. @par.skip@  
+
+Skip when succeed. Doesn't produce anything in result. Equivalent to @par.map{:_skip_}@, yet optimized a little.
 
 <hr>
-@par & ser@  Lookahead.
+h3. @par & ser@  
+
+Lookahead.
 
 <hr>
-@par ^ ser@  Negative lookahead.
+h3. @par ^ ser@  
+
+Negative lookahead.
 
 <hr>
-@par.ljoin ser@  Makes binary operator parsing easier. For example, @'1'.r.ljoin ','@ parses @'1,1,1,1'@. Result is left associative (It has nothing to do with SQL !)
+h3. @par.ljoin ser@  
+
+Makes binary operator parsing easier. For example, @'1'.r.ljoin ','@ parses "1,1,1,1". Result is left associative (it has nothing to do with SQL !).
 
 <hr>
-@par.join ser@  Equivalent to @ljoin@.
+h3. @par.join ser@  
+
+Equivalent to @ljoin@.
 <pre><code>p =         '1'.r.join '+'  
 s = ['1','1','1'].join '+'  
 p.parse s #=> ["1", "+", "1", "+", "1"]  
 </code></pre>
 
 <hr>
-@par.rjoin ser@  Similar to @par.ljoin ser@, result is right associative.
+h3. @par.rjoin ser@  
+
+Similar to @par.ljoin ser@, result is right associative.
 <pre><code>p =        '1'.r.rjoin '+'  
 s = ['1','1','1'].join '+'  
 p.parse s #=> ["1", ["+", ["1", ["+", "1"]]]]  
 </code></pre>
 
 <hr>
-@par * n@   Repeat n times. Left associative when n > 0, right otherwise.
+h3. @par * n@   
+
+Repeat n times. Left associative when n > 0, right otherwise.
 
 <hr>
-@par * (n..m)@  Repeat from @n.abs@ to m times. Left associative when n > 0, right otherwise.
+h3. @par * (n..m)@  
 
-
+Repeat from @n.abs@ to m times. Left associative when n > 0, right otherwise.
 If m < 0, par matches at least n times. (from n to infinite).
 
 <hr>
-@par ** n@  Equivalent to @par * (n..-1)@.
+h3. @par ** n@  
+
+Equivalent to @par * (n..-1)@.
 
 <hr>
-@lazy{ par }@  Sometimes a parser is not defined but you do want to use it, so lazy it!
+h3. @lazy{ par }@  
 
-
+Sometimes a parser is not defined but you do want to use it, so lazy it!
 Note: If @par@ is a local variable, should declare it first (@par = nil@)
+
+h3. For a complete list of helpers, see lib/rsec/helpers.rb
