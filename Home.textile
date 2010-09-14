@@ -1,10 +1,15 @@
+h2. Install
+
+<pre><code>
+gem install rsec -s http://gemcutter.org
+</code></pre>
+
+h2. Usage
+
 @String#r@ and @Regexp#r@ produce atomic parsers.
 
 
-With atomic parsers, you can all methods and operators to generate new parsers.
-
-
-After constructing the parser from bottom to top, then call its @parse@ method, that's all !
+With atomic parsers, you can generate new parsers with combinators, Then call the @parse@ method, that's all !
 
 
 __Note__: @parse@ prints syntax errors, but doesn't generate exception,
@@ -14,20 +19,52 @@ while @parse!@ would throw an Rsec::ParseError.
 A helloworld of helloworld:
 <pre><code>
     require 'rsec'  
-    super_helloworld_parser = 'a'.r  
-    super_helloworld_result = super_helloworld_parser.parse 'a'  
-    puts super_helloworld_result #=> "a" - ll your base are belong to us!
+    parser = 'a'.r  
+    res = parser.parse 'a'  
+    puts res #=> "a"
 </code></pre>
+
+The true helloworld:
+<pre><code>
+# coding:utf-8
+# Integer Arithmetic
+require "rubygems"
+require "rsec"
+
+def parser
+  calculate = proc do |(p, *ps)|
+    ps.each_slice(2).inject(p) do |left, (op, right)|
+      left.send op.strip, right
+    end
+  end
+
+  int    = /[\+\-]?\d+/.r.map &:to_i
+  bra    = '('.r.skip
+  ket    = ')'.r.skip
+  paren  = (bra << lazy{@expr} << ket).map &:first
+  factor = paren | int
+  term   = factor.join(/\s*[\*\/]\s*/).map &calculate
+  @expr  = term.join(/\s*[\+\-]\s*/).map &calculate
+end
+
+str = '1+2-3*4*5/((2*3)+6)-7'
+print str, ' = '
+puts parser.parse str #=> -9
+puts "ruby gets #{eval str}, too!" #=> check if the anser is right
+</code></pre>
+
+h2. Combinators details
+
 Let's assume that both @par@ and @ser@ are parsers, the following are production rules to generate new parsers:
 
-
+<hr>
 @par > ser@   sequence parser, it parses __par__, and then __ser__. The result is right associative.
 -- What do you mean by __right associative result__ ?
 
 
 -- For example, if  @a > b > c > d@ parses, the result would be in the form of @[x, [y, [z, w]]]@
 
-
+<hr>
 @par < ser@  sequence parser, The result is left associative.
 If @a < b < c < d@ parses, the result node would be in the form of @[x, y, z, w]@
 
@@ -38,19 +75,19 @@ If @a < (b < c) < d@ parses, the result node is still like @[x, y, z, w]@
 
 To create a nested layer, you can use @wrap@. For example,  @a < (b < c).wrap < d@ generates @[x, [y, z], w]@.
 
+<hr>
+@par >> ser@  For jumping over optional spaces, equivalent to @par > /\s*/.r.skip > ser@
 
-@par >> ser*  For jumping over optional spaces, equivalent to @par > /\s*/.r.skip > ser@
-
-
+<hr>
 @par << ser@  Equivalent to @par < /\s*/.r.skip < ser@
 
-
+<hr>
 @par | ser@  try @ser@ if @par@ fails
 
-
+<hr>
 @par.map{|node| ... }@  Map result to another value with block. Primary nodes could be either string or array of nodes.
 
-
+<hr>
 @par.on{|node| ... }@ Similar to map, but doen't change parse result.
 
 
@@ -62,45 +99,51 @@ trick: You can add methods to inside @on@. For example:
       end  
     end  
 </code></pre>
+
+<hr>
 @par.fail 'oh no!'@ Sets fail info (returns a new parser). Can customize detailed syntax errors with it.
 
-
+<hr>
 @par.skip@  Skip when succeed. Doesn't produce anything in result. Equivalent to @par.map{:_skip_}@, yet optimized a little.
 
-
+<hr>
 @par & ser@  Lookahead.
 
-
+<hr>
 @par ^ ser@  Negative lookahead.
 
-
+<hr>
 @par.ljoin ser@  Makes binary operator parsing easier. For example, @'1'.r.ljoin ','@ parses @'1,1,1,1'@. Result is left associative (It has nothing to do with SQL !)
 
-
+<hr>
 @par.join ser@  Equivalent to @ljoin@.
 <pre><code>
     p =         '1'.r.join '+'  
     s = ['1','1','1'].join '+'  
     p.parse s #=> ["1", "+", "1", "+", "1"]  
 </code></pre>
+
+<hr>
 @par.rjoin ser@  Similar to @par.ljoin ser@, result is right associative.
 <pre><code>
     p =        '1'.r.rjoin '+'  
     s = ['1','1','1'].join '+'  
     p.parse s #=> ["1", ["+", ["1", ["+", "1"]]]]  
 </code></pre>
+
+<hr>
 @par * n@   Repeat n times. Left associative when n > 0, right otherwise.
 
-
+<hr>
 @par * (n..m)@  Repeat from @n.abs@ to m times. Left associative when n > 0, right otherwise.
 
 
 If m < 0, par matches at least n times. (from n to infinite).
 
-
+<hr>
 @par ** n@  Equivalent to @par * (n..-1)@.
 
-
+<hr>
 @lazy{ par }@  Sometimes a parser is not defined but you do want to use it, so lazy it!
 
 
