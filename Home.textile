@@ -1,6 +1,6 @@
 h2. Install
 
-<pre><code>gem install rsec -s http://gemcutter.org
+<pre><code>gem install rsec
 </code></pre>
 
 h2. Usage
@@ -99,7 +99,7 @@ Sets fail info (returns a new parser). Can customize detailed syntax errors with
 <hr>
 h3. @par.skip@  
 
-Skip when succeed. Doesn't produce anything in result. Equivalent to @par.map{:_skip_}@, yet optimized a little.
+Skip when succeed. Doesn't produce anything in result. Equivalent to @par.map{Rsec::SKIP}@, yet optimized a little.
 
 <hr>
 h3. @par & ser@  
@@ -114,7 +114,7 @@ Negative lookahead.
 <hr>
 h3. @par.join ser, space=''@  
 
-Makes binary operator parsing easier. For example, @'1'.r.ljoin ','@ parses "1,1,1,1". @join@ produces at least one @par@.
+Makes binary operator parsing easier. For example, @'1'.r.join ','@ parses "1,1,1,1". @join@ produces at least one @par@.
 
 <hr>
 h3. @par.cached@  
