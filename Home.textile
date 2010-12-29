@@ -80,18 +80,6 @@ h3. @par.map{|node| ... }@
 Map result to another value with block. Primary nodes could be either string or array of nodes.
 
 <hr>
-h3. @par.on{|node| ... }@ 
-
-Similar to map, but doen't change parse result.
-trick: You can add methods to inside @on@. For example:
-<pre><code>par.on{|node|  
-  def node.sum  
-    inject(&:+)  
-  end  
-end  
-</code></pre>
-
-<hr>
 h3. @par.fail 'oh no!'@ 
 
 Sets fail info (returns a new parser). Can customize detailed syntax errors with it.
@@ -112,12 +100,12 @@ h3. @par ^ ser@
 Negative lookahead.
 
 <hr>
-h3. @par.join ser, space=''@  
+h3. @par.join ser@
 
 Makes binary operator parsing easier. For example, @'1'.r.join ','@ parses "1,1,1,1". @join@ produces at least one @par@.
 
 <hr>
-h3. @par.cached@  
+h3. @par.cached@
 
 Returns a cached parser. See also Tricks.
 

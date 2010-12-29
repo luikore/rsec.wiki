@@ -63,10 +63,11 @@ It will be even faster with operator-table implemented with Shunting-Yard algori
 h2. Defining a method for the node
 
 Example:
-<pre><code>binary_parser = (/[01]/.r ** 1).on do |node|
+<pre><code>binary_parser = (/[01]/.r ** 1).map do |node|
   def node.sum
     map(&:to_i).inject(&:+)
   end
+  node
 end
 parse_result = binary_parser.parse '010111110011101'
 puts parse_result
