@@ -113,7 +113,8 @@ Returns a cached parser. See also Tricks.
 h3. @lazy{ par }@  
 
 Sometimes a parser is not defined but you do want to use it, so lazy it!
-**Note**: If @par@ is a local variable, should declare it first (@par = nil@)
+
+
 **Note**: You should @include Rsec::Helpers@ before using any of the following helpers:
 
 @lazy, dynamic, value, bol, skip_n@
@@ -122,3 +123,4 @@ Sometimes a parser is not defined but you do want to use it, so lazy it!
 NOTE: rsec tries it's best to recognize strings and regexps as parsers. For example, you don't have to write  @['abc'.r, 'e'.r, 'f'.r].r@, just use @%w[abc e f].r@.
 
 h3. For a complete list of helpers / combinators, see <a href="http://github.com/luikore/rsec/blob/master/lib/rsec/helpers.rb">helpers.rb</a>
+
