@@ -9,5 +9,5 @@ PEG stands for Parsing Expression Grammar.
     e?          optional                        e._?
     e*          zero-or-more                    e.star
     e+          one-or-more                     e * (1..-1)
-    &e          lookahead predicate		&e
+    &e          lookahead predicate             &e
     !e          negative lookahead              ^e
