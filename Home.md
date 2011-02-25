@@ -8,10 +8,12 @@
 
 ## Links
 
-[Home Page](http://rsec.heroku.com)
+[Getting Started](http://rsec.heroku.com)
 
-[[From PEG to rsec]]
+[Parsers Reference](http://rsec.heroku.com/ref)
 
-[[Make your own parser]]
+[[From PEG to Rsec]]
+
+[[Make Your Own Parser]]
 
 [[Tricks]]
