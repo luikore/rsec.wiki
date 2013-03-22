@@ -2,10 +2,6 @@
 
     gem in rsec
 
-## For super-fast performance
-
-    gem in rsec-ext
-
 ## Documents
 
 [Getting Started](http://rsec.heroku.com)
