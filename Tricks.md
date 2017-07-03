@@ -59,6 +59,7 @@ It is even better when turned into non-recursive rule:
 ## Defining a method for the node
 
 *Example*:
+
     binary_parser = (/[01]/.r ** 1).map do |node|
       def node.sum
         map(&:to_i).inject(&:+)
