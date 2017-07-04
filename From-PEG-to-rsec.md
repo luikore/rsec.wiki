@@ -14,7 +14,7 @@ PEG stands for [Parsing Expression Grammar](https://en.wikipedia.org/wiki/Parsin
 
 ## From Treetop to rsec
 
-(This is a contribution from [Ribose Inc.](https://www.ribose.com/).)
+(This is a contribution from [Ribose Inc.](https://www.ribose.com/))
 
 * Treetop allows you to define an arbitrary number of functions associated with a rule. 
 Rules in Treetop only have a value when a function is defined for them. Rsec can insert function
