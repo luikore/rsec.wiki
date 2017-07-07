@@ -1,20 +1,24 @@
 ## Functional
 
 Don't bother to make a "Functor" class, ruby 1.9 has better things.
+
     plus = :+.to_proc
     plus.(1, 1) #=> 2
     plus.call 1, 1 #=> 2
     plus[1,1] #=> shit, still 2
 
 Any ruby method with a proc param accepts "Functor"s as a param
+
     [1,2,3,4,5].inject &:+ #=> think about "fold (+)" in haskell
 
 To get the element wrapped in sequence array, just use @map &:first@
+
     p = seq('(', /\w+/, ')')
     p.parse "(xyz)" #=> ["(", "xyz", ")"]
     p.map(&:first).parse "(xyz)" #=> "xyz"</code></pre>
 
 Proc#curry is fancy !
+
     plus = :+.to_proc.curry
     plus4 = plus[4]
     [1,3,4].map &plus4 #=> [5, 7, 8]
@@ -22,6 +26,7 @@ Proc#curry is fancy !
 ## Pattern matching
 
 Sequence parser's results are arrays, so you can use pattern matching to process them.
+
     svo = /\w+/.join(' ').even
     svo.map do |(s, v, o)|  # note the braket around splats the elements into s, v, o
       {s: s, v: v, o: o}
